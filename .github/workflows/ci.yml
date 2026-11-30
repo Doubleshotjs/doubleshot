@@ -25,13 +25,13 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            node-version: 22.x
+            node-version: 26.x
             architecture: x64
           - os: macos-15-intel
-            node-version: 22.x
+            node-version: 26.x
             architecture: x64
           - os: macos-15
-            node-version: 22.x
+            node-version: 26.x
             architecture: arm64
 
     runs-on: ${{ matrix.os }}
