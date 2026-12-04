@@ -1,10 +1,12 @@
 import path from 'node:path'
+import process from 'node:process'
 import { execa } from '@esm2cjs/execa'
 import { describe, expect, it } from 'vitest'
 
 const mockDir = path.resolve(__dirname, './hybrid')
 const mockDist = path.resolve(mockDir, 'dist')
 const tsdownBin = path.resolve(__dirname, '../../../node_modules/.bin/tsdown')
+const electronCli = path.resolve(__dirname, '../../../node_modules/electron/cli.js')
 
 async function buildMock() {
   const { stdout, stderr } = await execa(
@@ -20,8 +22,8 @@ async function buildMock() {
 
 async function runElectron() {
   const { stdout, stderr } = await execa(
-    'npx',
-    ['electron', path.resolve(mockDist, 'main.js')],
+    process.execPath,
+    [electronCli, path.resolve(mockDist, 'main.js')],
     {
       cwd: mockDir,
     },

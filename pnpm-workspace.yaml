@@ -3,7 +3,7 @@ packages:
   - '!**/test/**'
 
 overrides:
-  minimatch@>=9.0.0 <11.0.1: ^11.0.1
+  minimatch@>=9.0.0 <=11.0.6: ^11.0.10
   glob@>=9.0.0 <14.0.2: ^14.0.2
   tinypool@<2.1.2: ^2.1.2
   katex@<0.18.2: ^0.18.2
@@ -13,12 +13,12 @@ overrides:
   brace-expansion@>=2.0.0 <2.1.4: ^2.1.4
   brace-expansion@>=4.0.0 <5.0.8: ^5.0.8
   brace-expansion@>=4.0.0 <5.0.9: ^5.0.9
-  electron: 45.2.0
+  electron: 45.6.0
   fast-uri@>=3.0.0 <3.1.5: ^4.0.0
   fast-uri@>=3.0.0 <=3.1.3: ^4.0.0
   js-yaml@>=4.0.0 <4.3.1: ^5.0.0
   multer@>=2.0.0 <2.5.0: ^2.5.0
-  tar@<=7.5.20: ^7.5.21
+  tar@<8.0.2: ^8.1.2
   undici@<6.28.0: ^8.0.0
 
 allowBuilds:
@@ -39,4 +39,7 @@ onlyBuiltDependencies:
 
 shellEmulator: true
 trustPolicy: off
+
 minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - tar@8.1.2
