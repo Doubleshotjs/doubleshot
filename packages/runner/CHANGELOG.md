@@ -1,3 +1,14 @@
+## [0.0.24](https://github.com/Doubleshotjs/doubleshot/compare/runner@0.0.23...runner@0.0.24) (2026-12-17)
+
+
+### Bug Fixes
+
+* **runner:** exit with 1 when a beforeRun hook stops the run ([f027132](https://github.com/Doubleshotjs/doubleshot/commit/f027132ab100827bf4f840c3e706b0c31563c434))
+
+
+### BREAKING CHANGES
+
+* **runner:** if the beforeRun hook of a killOthersWhenExit command fails or returns false, no command is executed and dsr now exits with 1 instead of 0.
 ## [0.0.23](https://github.com/Doubleshotjs/doubleshot/compare/runner@0.0.22...runner@0.0.23) (2026-12-17)
 
 
