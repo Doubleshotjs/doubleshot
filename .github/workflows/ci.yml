@@ -27,10 +27,7 @@ jobs:
           - os: windows-latest
             node-version: 26.x
             architecture: x64
-          - os: macos-15-intel
-            node-version: 26.x
-            architecture: x64
-          - os: macos-15
+          - os: macos-latest
             node-version: 26.x
             architecture: arm64
 
