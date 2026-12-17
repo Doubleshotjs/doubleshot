@@ -1,3 +1,21 @@
+## [0.0.23](https://github.com/Doubleshotjs/doubleshot/compare/runner@0.0.22...runner@0.0.23) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tsdown to v0.23.0 ([#2045](https://github.com/Doubleshotjs/doubleshot/issues/2045)) ([d8001a2](https://github.com/Doubleshotjs/doubleshot/commit/d8001a2231c2bae9e99e03a9648bbad78f8dc56e))
+* **deps:** update dependency tsdown to v0.23.1 ([#2097](https://github.com/Doubleshotjs/doubleshot/issues/2097)) ([3d9406f](https://github.com/Doubleshotjs/doubleshot/commit/3d9406fe1e4bbd677ed629b0f6d474e09c6a4c5e))
+* **deps:** update dependency tsdown to v0.23.10 ([#2141](https://github.com/Doubleshotjs/doubleshot/issues/2141)) ([f24a7c3](https://github.com/Doubleshotjs/doubleshot/commit/f24a7c347b3179b76385fd59b7ccbdf2f89a795d))
+* **deps:** update dependency tsdown to v0.23.9 ([#2115](https://github.com/Doubleshotjs/doubleshot/issues/2115)) ([b39fde4](https://github.com/Doubleshotjs/doubleshot/commit/b39fde42e6d34005a01dfc5215996691125a85b3))
+* isolate Electron test fixtures for pnpm 12 and stabilize Vite tests ([a5cad87](https://github.com/Doubleshotjs/doubleshot/commit/a5cad8728201ef22661a48b31088ce03155c5794))
+* migrate macOS CI, unblock tsdown and refresh dependencies ([#2116](https://github.com/Doubleshotjs/doubleshot/issues/2116)) ([8582911](https://github.com/Doubleshotjs/doubleshot/commit/858291106f1a10f1b64aa0aac9d0a579ef9a2a97))
+* **runner:** exit with 1 when any command fails ([a3d2cfb](https://github.com/Doubleshotjs/doubleshot/commit/a3d2cfb3066daf12edb45f46934a8094e1d09d18))
+* **runner:** stop other commands without wmic on Windows ([25536ed](https://github.com/Doubleshotjs/doubleshot/commit/25536edf5c84f32364664792cbfe5f1afddfa1e8))
+
+
+### BREAKING CHANGES
+
+* **runner:** dsr used to exit with 0 if any command succeeded, even when others failed. It now exits with 1, so CI steps whose failures were hidden will start to fail.
 ## [0.0.22](https://github.com/Doubleshotjs/doubleshot/compare/runner@0.0.21...runner@0.0.22) (2026-08-31)
 
 
