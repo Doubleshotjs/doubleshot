@@ -93,6 +93,19 @@ async function run(command: string) {
   return logs
 }
 
+async function runWithExitCode(command: string) {
+  const { exitCode, stdout, stderr } = await execa(
+    bin,
+    [command],
+    {
+      cwd: mockDir,
+      reject: false,
+    },
+  )
+
+  return { exitCode, logs: stdout + stderr }
+}
+
 beforeAll(async () => {
   remove()
   await installDeps(path.resolve(mockDir, 'backend'))
@@ -524,5 +537,126 @@ describe('doubleshot Runner', () => {
     const logs = await run('build')
 
     expect(logs).toContain('beforeRun hook failed, next commands will not be executed')
+  })
+
+  describe('exit code', () => {
+    // it fails if it is not killed, so a command that should have been killed can't be mistaken for a success
+    const longRunning = 'node exit.js 20000 1'
+
+    it('should exit with 0 if all commands succeed', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'first', commands: { build: 'node exit.js 0 0' } },
+          { name: 'second', commands: { build: 'node exit.js 500 0' } },
+        ],
+      })
+
+      const { exitCode, logs } = await runWithExitCode('build')
+
+      expect(logs).toContain('All commands finished successfully')
+      expect(exitCode).toBe(0)
+    })
+
+    it('should exit with 1 if the only command fails', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'only', commands: { build: 'node exit.js 0 2' } },
+        ],
+      })
+
+      const { exitCode } = await runWithExitCode('build')
+
+      expect(exitCode).toBe(1)
+    })
+
+    it('should exit with 1 if a command fails after another one succeeded', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'succeeded', commands: { build: 'node exit.js 0 0' } },
+          { name: 'failed', commands: { build: 'node exit.js 2000 2' } },
+        ],
+      })
+
+      const { exitCode, logs } = await runWithExitCode('build')
+
+      expect(logs.indexOf('exited with code 0')).toBeGreaterThan(-1)
+      expect(logs.indexOf('exited with code 2')).toBeGreaterThan(logs.indexOf('exited with code 0'))
+      expect(exitCode).toBe(1)
+    })
+
+    it('should exit with 1 if the first exited command fails and the others are killed', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'failed', commands: { build: 'node exit.js 500 2' } },
+          { name: 'killed', commands: { build: longRunning } },
+        ],
+      })
+
+      const { exitCode } = await runWithExitCode('build')
+
+      expect(exitCode).toBe(1)
+    })
+
+    it('should exit with 0 if a "killOthersWhenExit" command exits with 0 and the others are killed', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'killed1', commands: { dev: longRunning } },
+          { name: 'app', commands: { dev: { command: 'node exit.js 500 0', killOthersWhenExit: true } } },
+          { name: 'killed2', commands: { dev: longRunning } },
+        ],
+      })
+
+      const { exitCode, logs } = await runWithExitCode('dev')
+
+      expect(logs).toContain('killing others')
+      expect(exitCode).toBe(0)
+    })
+
+    it('should exit with 1 if a "killOthersWhenExit" command fails and the others are killed', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'app', commands: { dev: { command: 'node exit.js 500 2', killOthersWhenExit: true } } },
+          { name: 'killed', commands: { dev: longRunning } },
+        ],
+      })
+
+      const { exitCode, logs } = await runWithExitCode('dev')
+
+      expect(logs).toContain('killing others')
+      expect(exitCode).toBe(1)
+    })
+
+    it('should exit with 1 if a command fails and the killed command is set "killOthersWhenExit: true"', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'failed', commands: { dev: 'node exit.js 500 2' } },
+          { name: 'app', commands: { dev: { command: longRunning, killOthersWhenExit: true } } },
+        ],
+      })
+
+      const { exitCode, logs } = await runWithExitCode('dev')
+
+      expect(logs).toContain('killing others')
+      expect(exitCode).toBe(1)
+    })
+
+    it('should exit with 1 and not run electron build if a command fails after another one succeeded', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'succeeded', commands: { build: 'node exit.js 0 0' } },
+          { name: 'failed', commands: { build: 'node exit.js 2000 2' } },
+        ],
+        electronBuild: {
+          projectDir: 'backend',
+          commandName: 'build',
+          config: 'electron-builder.config.js',
+        },
+      })
+
+      const { exitCode, logs } = await runWithExitCode('build')
+
+      expect(logs).not.toContain('Start electron build')
+      expect(exitCode).toBe(1)
+    })
   })
 })

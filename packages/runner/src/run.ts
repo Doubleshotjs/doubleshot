@@ -294,6 +294,8 @@ export async function run(command: string, inlineConfig: InlineConfig = {}) {
     rIndex: c.rIndex,
     rId: c.rId,
   }))
+  // Commands that the runner stopped because a `killOthersWhenExit` command exited, they are not failures
+  const killedByRunner = new Set<number>()
   for (const cmd of commands) {
     const item = commandsWhoCanKillOthers.find(c => c.rIndex === cmd.index)
     if (item) {
@@ -301,6 +303,10 @@ export async function run(command: string, inlineConfig: InlineConfig = {}) {
         logger.info(TAG, `Command "${yellow(item.rId)}" exited, killing others`)
         commands.forEach((c) => {
           if (c.index !== item.rIndex) {
+            // a command that has already exited keeps its own result
+            if (c.state === 'started')
+              killedByRunner.add(c.index)
+
             treeKill(c.pid!, 'SIGINT').catch((e) => {
               logger.error(TAG, e)
             })
@@ -325,11 +331,12 @@ export async function run(command: string, inlineConfig: InlineConfig = {}) {
     logger.success(TAG, 'All commands finished successfully')
     logger.info(TAG, 'Exiting...')
     process.exit()
-  }, (reason) => {
-    const noError = reason.some((e: any) => e.exitCode === 0)
+  }, (reason: ConcurrentlyCloseEvent[]) => {
+    // Don't check `killed` here, it is also true when the runner itself is terminated by a signal
+    const hasError = reason.some(e => e.exitCode !== 0 && !killedByRunner.has(e.index))
     logger.warn(TAG, 'Some commands exit')
     logger.info(TAG, 'Exiting...')
-    process.exit(noError ? undefined : 1)
+    process.exit(hasError ? 1 : undefined)
   }).catch((e) => {
     logger.error(TAG, e)
     logger.info(TAG, 'Exiting...')
