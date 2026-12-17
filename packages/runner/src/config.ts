@@ -42,6 +42,8 @@ export type RunCommandInfo = string | (Exclude<ConcurrentlyCommandInput, string>
    * hook runs before command
    *
    * If it is a function, its return value is false, which will prevent the execution of the command
+   *
+   * If the hook fails (or the function returns false) and `killOthersWhenExit` is true, no command will be executed and dsr exits with 1
    */
   beforeRun?: (() => boolean | Promise<boolean>) | CommandHook
 })

@@ -159,6 +159,7 @@ export async function run(command: string, inlineConfig: InlineConfig = {}) {
         if (item.killOthers) {
           logger.info(TAG, `Command "${yellow(item.rId)}"(${red('killOthersWhenExit')}) beforeRun hook return false, next commands will not be executed`)
           logger.info(TAG, `➡️ End ${magenta('beforeRun')} hooks ⬅️\n`)
+          process.exitCode = 1
           return
         }
         else {
@@ -199,6 +200,7 @@ export async function run(command: string, inlineConfig: InlineConfig = {}) {
         if (item.killOthers) {
           logger.info(TAG, `Command "${yellow(item.rId)}"(${red('killOthersWhenExit')}) beforeRun hook failed, next commands will not be executed`)
           logger.info(TAG, `➡️ End ${magenta('beforeRun')} hooks ⬅️\n`)
+          process.exitCode = 1
           return
         }
         else {
@@ -271,6 +273,7 @@ export async function run(command: string, inlineConfig: InlineConfig = {}) {
           if (item.killOthers) {
             logger.info(TAG, `Command "${yellow(item.rId)}"(${red('killOthersWhenExit')}) beforeRun hook failed, next commands will not be executed`)
             logger.info(TAG, `➡️ End ${magenta('beforeRun')} hooks ⬅️\n`)
+            process.exitCode = 1
             return
           }
           else {

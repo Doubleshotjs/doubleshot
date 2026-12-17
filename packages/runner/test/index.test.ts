@@ -381,12 +381,13 @@ describe('doubleshot Runner', () => {
       ],
     })
 
-    const logs = await run('build')
+    const { exitCode, logs } = await runWithExitCode('build')
 
     expect(logs).toContain('this is a beforeRun function type hook')
     expect(logs).toContain('next commands will not be executed')
     expect(logs).not.toContain('build backend')
     expect(logs).not.toContain('build frontend')
+    expect(exitCode).toBe(1)
   })
 
   it('should run "beforeRun" command hook before command', async () => {
@@ -453,9 +454,10 @@ describe('doubleshot Runner', () => {
       ],
     })
 
-    const logs = await run('build')
+    const { exitCode, logs } = await runWithExitCode('build')
 
     expect(logs).toContain('beforeRun hook failed, next commands will not be executed')
+    expect(exitCode).toBe(1)
   })
 
   it('should run "beforeRun" node-file hook before command', async () => {
@@ -534,9 +536,10 @@ describe('doubleshot Runner', () => {
       ],
     })
 
-    const logs = await run('build')
+    const { exitCode, logs } = await runWithExitCode('build')
 
     expect(logs).toContain('beforeRun hook failed, next commands will not be executed')
+    expect(exitCode).toBe(1)
   })
 
   describe('exit code', () => {
@@ -657,6 +660,45 @@ describe('doubleshot Runner', () => {
 
       expect(logs).not.toContain('Start electron build')
       expect(exitCode).toBe(1)
+    })
+
+    it('should exit with 1 if "beforeRun" function hook throws and this command set killOthersWhenExit=true', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'other', commands: { build: 'node exit.js 0 0' } },
+          {
+            name: 'app',
+            commands: {
+              build: {
+                command: 'node exit.js 0 0',
+                killOthersWhenExit: true,
+                beforeRun: () => {
+                  throw new Error('beforeRun function hook failed')
+                },
+              },
+            },
+          },
+        ],
+      })
+
+      const { exitCode, logs } = await runWithExitCode('build')
+
+      expect(logs).toContain('next commands will not be executed')
+      expect(logs).not.toContain('exited with code')
+      expect(exitCode).toBe(1)
+    })
+
+    it('should exit with 0 if "beforeRun" hook fails but this command does not set killOthersWhenExit', async () => {
+      writeConfigFile({
+        run: [
+          { name: 'app', commands: { build: { command: 'node exit.js 0 0', beforeRun: () => false } } },
+        ],
+      })
+
+      const { exitCode, logs } = await runWithExitCode('build')
+
+      expect(logs).toContain('next commands will still be executed')
+      expect(exitCode).toBe(0)
     })
   })
 })
