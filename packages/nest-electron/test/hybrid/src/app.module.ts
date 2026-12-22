@@ -12,6 +12,7 @@ import { AppController } from './app.controller'
 
         const { BrowserWindow } = require('electron')
         const win = new BrowserWindow({
+          show: false,
           webPreferences: {
             contextIsolation: true,
             preload: join(__dirname, 'preload.js'),

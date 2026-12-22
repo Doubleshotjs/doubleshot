@@ -5,6 +5,10 @@ import { ElectronIpcTransport } from '../../../dist'
 import { AppModule } from './app.module'
 
 async function bootstrap() {
+  // Run in the background so that local tests never steal focus from the active window
+  if (process.platform === 'darwin')
+    app.setActivationPolicy('accessory')
+
   app.on('window-all-closed', () => {
     if (process.platform !== 'darwin')
       app.quit()

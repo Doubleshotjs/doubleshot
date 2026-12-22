@@ -1,10 +1,15 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, ipcMain } from 'electron'
 
+// Run in the background so that local tests never steal focus from the active window
+if (process.platform === 'darwin')
+  app.setActivationPolicy('accessory')
+
 function createWindow() {
   const isDev = !app.isPackaged
 
   const win = new BrowserWindow({
+    show: false,
     width: 800,
     height: 600,
     webPreferences: {

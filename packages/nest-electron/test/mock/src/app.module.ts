@@ -19,6 +19,7 @@ import { OtherController } from './other.controller'
         console.log(`ConfigService injected successfully, APP_URL: ${appUrl}, APP_TITLE: ${appTitle}`)
 
         const mainWin = new BrowserWindow({
+          show: false,
           webPreferences: {
             contextIsolation: true,
             preload: join(__dirname, 'preload.js'),
@@ -30,6 +31,7 @@ import { OtherController } from './other.controller'
         mainWin.loadFile('../index.html')
 
         const anotherWin = new BrowserWindow({
+          show: false,
           webPreferences: {
             contextIsolation: true,
             preload: join(__dirname, 'preload.js'),

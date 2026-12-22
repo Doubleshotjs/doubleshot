@@ -13,10 +13,15 @@ function sleep(ms: number) {
 async function runElectronApp() {
   const { app, BrowserWindow } = await import('electron')
 
+  // Run in the background so that local tests never steal focus from the active window
+  if (process.platform === 'darwin')
+    app.setActivationPolicy('accessory')
+
   console.log('This is electron app')
 
   const createWindow = async () => {
     const win = new BrowserWindow({
+      show: false,
       width: 800,
       height: 600,
     })
