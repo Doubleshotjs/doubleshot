@@ -184,7 +184,7 @@ settings:
 overrides:
   minimatch@>=9.0.0 <=11.0.6: ^11.0.10
   glob@>=9.0.0 <14.0.2: ^15.0.0
-  plist@<5.0.1: ^5.2.2
+  plist@<5.0.1: ^6.0.0
   tinypool@<2.1.2: ^2.1.2
   katex@<0.18.2: ^0.19.0
   brace-expansion@<1.1.17: ^5.0.0
@@ -3883,8 +3883,8 @@ packages:
     resolution: {integrity: sha512-V9kOzaItwDgqlryhXysQsAXUEKi5O7kqWUaP3dXI7MLvkPqWWMb4wVb1QAtmEDCKI+XIAINsZoNKMFF7sZb1eg==}
     engines: {node: '>=16.0.0'}
 
-  plist@5.2.2:
-    resolution: {integrity: sha512-RbXXDtOw7DlOUi2yDP0b9TBF67AV1LHDp6uR6hCLxJ08WI4TKCt7PqcFNKtOWNG9t3la1CEZ6cn0GMcnYXFBaA==}
+  plist@6.0.2:
+    resolution: {integrity: sha512-aKZHkFibXSf4PM8QD33bb9yTkGGnQR90J1qxpnBwENJDrBH0AuD7S0BUk97Dwxles9V8El94exx0mG4pRxCxmA==}
     engines: {node: '>=18'}
 
   pluralize@8.0.0:
@@ -5077,7 +5077,7 @@ snapshots:
       fs-extra: 10.1.0
       isbinaryfile: 4.0.10
       minimist: 1.2.8
-      plist: 5.2.2
+      plist: 6.0.2
     transitivePeerDependencies:
       - supports-color
 
@@ -5100,7 +5100,7 @@ snapshots:
       dir-compare: 4.2.0
       fs-extra: 11.4.1
       minimatch: 11.0.10
-      plist: 5.2.2
+      plist: 6.0.2
     transitivePeerDependencies:
       - supports-color
 
@@ -6229,7 +6229,7 @@ snapshots:
       lazy-val: 1.0.5
       minimatch: 11.0.10
       pkijs: 3.4.3
-      plist: 5.2.2
+      plist: 6.0.2
       proper-lockfile: 4.1.2
       resedit: 1.7.2
       semver: 7.7.4
@@ -8561,7 +8561,7 @@ snapshots:
       pvutils: 1.2.0
       tslib: 2.9.1
 
-  plist@5.2.2:
+  plist@6.0.2:
     dependencies:
       '@xmldom/xmldom': 0.9.12
       xmlbuilder: 15.1.1
