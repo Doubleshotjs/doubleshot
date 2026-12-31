@@ -34,8 +34,8 @@
     "rxjs": ">=7.0.0"
   },
   "devDependencies": {
-    "@nestjs/common": "12.7.6",
-    "@nestjs/core": "12.7.6",
+    "@nestjs/common": "12.8.0",
+    "@nestjs/core": "12.8.0",
     "@nestjs/microservices": "^12.6.3",
     "@nestjs/platform-express": "^12.6.3",
     "axios": "^1.22.0",
